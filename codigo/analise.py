@@ -282,7 +282,7 @@ yt = (te.torque_pct <= 10).astype(int).values
 te["p_A"] = m_a.predict_proba(te[["a_90"]].values)[:, 1]
 te["p_AQ"] = m_aq.predict_proba(te[["a_90", "q_beta"]].values)[:, 1]
 dec_t, quando_t = duas_etapas(te.p_A.values, te.p_AQ.values)
-te["decisao"] = np.where(dec_t == 1, "reduzido", np.where(dec_t == 0, "adequado", "inconclusivo"))
+te["decisao"] = np.where(dec_t == 1, "T5-T10", np.where(dec_t == 0, "T25-T100", "inconclusivo"))
 te["instante_s"] = quando_t
 te["correta"] = dec_t == yt
 c, i, e = cie(te.p_AQ.values, yt)

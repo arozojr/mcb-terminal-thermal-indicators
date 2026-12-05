@@ -64,11 +64,11 @@ Modelo de A90: limiar 15.10 m°C/A², zona inconclusiva 14.87 a 15.33
 === Teste (Exp 300–307) ===
 A90+Qb: 8 certos, 0 inconclusivos, 0 errados (IC95% Wilson 68–100%)
  id nivel   a_90  q_beta   p_A  p_AQ  decisao  instante_s  correta
-300   T10 16.592   1.067 0.930 0.949 reduzido          90     True
-301   T25 14.730   1.191 0.345 0.196 adequado          90     True
-302    T5 17.128   1.083 0.971 0.971 reduzido          90     True
-303  T100 14.027   1.172 0.135 0.096 adequado          90     True
-304  T100 14.995   1.213 0.455 0.217 adequado         180     True
-305    T5 16.758   1.049 0.946 0.967 reduzido          90     True
-306   T25 15.115   1.156 0.507 0.399 adequado         180     True
-307   T10 16.064   1.060 0.841 0.901 reduzido          90     True
+300   T10 16.592   1.067 0.930 0.949 T5-T10          90     True
+301   T25 14.730   1.191 0.345 0.196 T25-T100          90     True
+302    T5 17.128   1.083 0.971 0.971 T5-T10          90     True
+303  T100 14.027   1.172 0.135 0.096 T25-T100          90     True
+304  T100 14.995   1.213 0.455 0.217 T25-T100         180     True
+305    T5 16.758   1.049 0.946 0.967 T5-T10          90     True
+306   T25 15.115   1.156 0.507 0.399 T25-T100         180     True
+307   T10 16.064   1.060 0.841 0.901 T5-T10          90     True

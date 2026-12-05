@@ -1,0 +1,10 @@
+{
+  "low_inclusive": 0.4,
+  "high_inclusive": 0.6,
+  "forced_cutoff": 0.5,
+  "previous_campaign_threshold": 11.65,
+  "input_sha256": {
+    "ensaios.csv": "b1321adfc4321bcf8eeb13b87751574f445577f61709ad82967831d38b3362cc",
+    "leituras_1hz.csv": "9804c64d11c4389d00b47714e238983f7eb1add8508469bb304c5b27f7a0e8e6"
+  }
+}
