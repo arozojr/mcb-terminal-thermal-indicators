@@ -1,4 +1,4 @@
-# Thermal screening of miniature circuit breaker terminals
+# Transient Thermal Indicators for Classifying the Tightening Condition of Miniature Circuit Breaker Terminals
 
 [Leia em português](README.md)
 
