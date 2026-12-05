@@ -1,4 +1,4 @@
-# Triagem de aperto muito reduzido em bornes de minidisjuntores pelo transitório térmico do cabo
+# Indicadores térmicos transitórios para identificação de torque reduzido em bornes de minidisjuntores
 
 [Versão em inglês](README.en.md)
 
