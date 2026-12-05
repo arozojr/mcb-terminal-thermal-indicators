@@ -1,0 +1,74 @@
+Ensaios: 30 de treino e 8 de teste
+Corrente de patamar (treino): 10.91 a 11.32 A; teste: 11.04 a 11.30 A; t_off 180 a 182 s
+
+=== Tabela de indicadores por nível (treino: média ± DP, CV%; teste: média) ===
+T5    14.442±0.413 (2.9%)  16.535±0.582 (3.5%)  1.075±0.043 (4.0%)   teste: 15.080 | 16.943 | 1.066
+T10   13.565±0.665 (4.9%)  15.403±0.615 (4.0%)  1.102±0.030 (2.8%)   teste: 14.498 | 16.328 | 1.064
+T25   12.781±0.511 (4.0%)  14.355±0.503 (3.5%)  1.129±0.046 (4.1%)   teste: 13.671 | 14.922 | 1.174
+T50   12.903±0.603 (4.7%)  14.576±0.837 (5.7%)  1.145±0.059 (5.1%)   teste: --- | --- | ---
+T100  12.727±0.363 (2.9%)  14.156±0.484 (3.4%)  1.181±0.058 (4.9%)   teste: 13.048 | 14.511 | 1.192
+
+=== Associação com o nível (treino) ===
+R30:90  rho=-0.68 [IC95% -0.85; -0.40]  eps2=0.57  |  T25-T100: rho=-0.05 (p=0.84) eps2=0.02  |  T5 x T10 Mann-Whitney p=0.041
+A90     rho=-0.75 [IC95% -0.91; -0.49]  eps2=0.65  |  T25-T100: rho=-0.24 (p=0.35) eps2=0.09  |  T5 x T10 Mann-Whitney p=0.009
+Qb      rho=+0.62 [IC95% +0.33; +0.82]  eps2=0.40  |  T25-T100: rho=+0.35 (p=0.15) eps2=0.14  |  T5 x T10 Mann-Whitney p=0.180
+Pearson R30:90 x A90 = 0.97; Spearman Qb x A90 = -0.54, Qb x R30:90 = -0.52
+
+=== Dispersão entre reapertos (resíduo em relação à média do nível, treino) ===
+A90 x intervalo desde o pulso anterior   rho=+0.19 p=0.33  (n=29)
+A90 x deriva do Ch1 antes do pulso       rho=+0.15 p=0.44  (n=30)
+A90 x dT antes do pulso                  rho=+0.20 p=0.29  (n=30)
+A90 x temperatura do ar                  rho=-0.44 p=0.01  (n=30)
+A90 x posição na sessão                  rho=+0.04 p=0.85  (n=30)
+A90 x nível do ensaio anterior           rho=-0.38 p=0.04  (n=29)
+Levene (intervalo < 35 min x demais), resíduo de A90: p=0.78
+Regressão R30:90  ~ nível + T_ar: -0.182 por degC (IC95% -0.352 a -0.012; p=0.04)
+Regressão A90     ~ nível + T_ar: -0.216 por degC (IC95% -0.416 a -0.015; p=0.04)
+Regressão Qb      ~ nível + T_ar: -0.005 por degC (IC95% -0.022 a +0.013; p=0.58)
+Só sessões 3 e 4: A90 x T_ar rho=-0.06 (n=21)
+ICC da sessão (R30:90): 0.12
+ICC da sessão (A90): 0.11
+ICC da sessão (Qb): 0.00
+
+=== Validação cruzada (treino) e teste — regressão logística ===
+problema / indicadores: LOO | 5x50 (média ± DP) | teste certos/inconcl./errados
+-- T5-T10 x T25-T100 (treino 30, teste 8)
+   A90                  0.86 | 0.86 ± 0.13 | 6/2/0
+   R30:90               0.83 | 0.84 ± 0.15 | 5/2/1
+   Qb                   0.72 | 0.72 ± 0.16 | 8/0/0
+   A90+Qb               0.93 | 0.89 ± 0.13 | 8/0/0
+   R30:90+Qb            0.90 | 0.90 ± 0.12 | 7/0/1
+   A90+R30:90+Qb        0.90 | 0.90 ± 0.12 | 7/1/0
+   A90+R30:90+Qb+T_ar   0.89 | 0.90 ± 0.13 | 7/1/0
+-- T5 x T25-T100 (sem T10) (treino 24, teste 6)
+   A90                  0.97 | 0.97 ± 0.05 | 6/0/0
+   A90+Qb               0.97 | 0.97 ± 0.05 | 6/0/0
+-- T5-T50 x T100 (treino 30, teste 8)
+   A90                  0.62 | 0.65 ± 0.22 | 6/1/1
+   A90+Qb               0.79 | 0.77 ± 0.19 | 7/0/1
+   R30:90+Qb            0.77 | 0.73 ± 0.21 | 7/1/0
+-- Três classes (T5-T10 | T25-T50 | T100)
+   A90+Qb               0.78 | 0.69 ± 0.18
+   R30:90+Qb            0.67 | 0.65 ± 0.18
+-- Outros classificadores com A90+Qb (T5-T10 x T25-T100, 5x50)
+   SVM RBF              0.88 ± 0.14
+   Floresta aleatória   0.79 ± 0.14
+   k-NN (k=5)           0.86 ± 0.14
+LOO A90+Qb: errados [201, 227], inconclusivos [205, 215, 226]
+Duas etapas (LOO, treino): 27 decididos aos 90 s; corretos 26, inconclusivos [215], errados [201, 205, 227]
+
+=== Modelo adotado (30 ensaios) ===
+logit p = 1.506*A90 -12.33*Qb -8.91
+Modelo de A90: limiar 15.10 m°C/A², zona inconclusiva 14.87 a 15.33
+
+=== Teste (Exp 300–307) ===
+A90+Qb: 8 certos, 0 inconclusivos, 0 errados (IC95% Wilson 68–100%)
+ id nivel   a_90  q_beta   p_A  p_AQ  decisao  instante_s  correta
+300   T10 16.592   1.067 0.930 0.949 reduzido          90     True
+301   T25 14.730   1.191 0.345 0.196 adequado          90     True
+302    T5 17.128   1.083 0.971 0.971 reduzido          90     True
+303  T100 14.027   1.172 0.135 0.096 adequado          90     True
+304  T100 14.995   1.213 0.455 0.217 adequado         180     True
+305    T5 16.758   1.049 0.946 0.967 reduzido          90     True
+306   T25 15.115   1.156 0.507 0.399 adequado         180     True
+307   T10 16.064   1.060 0.841 0.901 reduzido          90     True
